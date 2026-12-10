@@ -1459,3 +1459,187 @@ tr[aria-expanded]:hover td { filter: none; background-image: linear-gradient(0de
 .tk-rmap { color: var(--s1); }
 .tk-rmap .ic { display: block; margin: auto; }
 .tk.tk-hide .tk-side { top: 0; }   /* collapsed rail lines up with the task card */
+
+/* ===== Department list v4: number · name · % (no bar; % coloured by zone) ===== */
+.tk-dept.tk-dept4 { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 6px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); border-radius: 8px; }
+.tk-dept4 .tk-dno { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.tk-dept4 .tk-dp { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tk-dept4 .tk-dp.z-risk { color: #dc2626; } .tk-dept4 .tk-dp.z-adopt { color: #d97706; } .tk-dept4 .tk-dp.z-live { color: #16a34a; }
+:root[data-theme="dark"] .tk-dept4 .tk-dp.z-risk { color: #f87171; } :root[data-theme="dark"] .tk-dept4 .tk-dp.z-adopt { color: #fbbf24; } :root[data-theme="dark"] .tk-dept4 .tk-dp.z-live { color: #4ade80; }
+.tk-dept4[aria-pressed="true"] .tk-dno { color: var(--s1); }
+
+/* Departments map: labelled button in the panel header */
+.tk-mapic2 { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  color: var(--s1); background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--s1) 45%, transparent); }
+.tk-mapic2 .ic { display: block; }
+.tk-mapic2:hover { border-color: var(--s1); }
+.tk-mapic2[aria-pressed="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
+.tk-dept.tk-dept4 { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0 5px; }
+
+/* ===== Department list v5: no dividers (they ran into the selected outline), clear selected row ===== */
+.tk-side .tk-list { gap: 3px; }
+.tk-dept.tk-dept4 { border: 0; border-bottom: 0; box-shadow: none; border-radius: 8px; }
+.tk-dept.tk-dept4:hover { background: var(--accent-wash); }
+.tk-dept.tk-dept4[aria-pressed="true"] { background: var(--s1); border: 0; box-shadow: 0 3px 10px color-mix(in srgb, var(--s1) 40%, transparent); }
+.tk-dept4[aria-pressed="true"] .tk-dn { color: #fff; font-weight: 700; }
+.tk-dept4[aria-pressed="true"] .tk-dno { color: rgba(255,255,255,.85); }
+.tk-dept4[aria-pressed="true"] .tk-dp, :root[data-theme="dark"] .tk-dept4[aria-pressed="true"] .tk-dp { color: #fff; background: rgba(255,255,255,.2); border-radius: 6px; padding: 0 6px; }
+
+/* ===== Collapsed rail v2: same look as the open panel ===== */
+/* selected department: solid blue like the list row */
+.tk-ricon[aria-pressed="true"]:not(.tk-rmap) { background: var(--s1); border-color: var(--s1); color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--s1) 40%, transparent); }
+.tk-ricon[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--s1); }
+/* Map View: tinted button, set apart from the department icons by a line */
+.tk-ricon.tk-rmap { color: var(--s1); background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--s1) 45%, transparent); margin-bottom: 6px; }
+.tk-ricon.tk-rmap::before { content: ""; position: absolute; left: 4px; right: 4px; bottom: -6px; border-bottom: 1px solid var(--border); }
+.tk-ricon.tk-rmap[aria-pressed="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
+
+/* ===== Collapsed rail: icons share the panel height so the last department always fits ===== */
+.tk.tk-hide .tk-side { display: flex; flex-direction: column; min-height: 0; }
+.tk.tk-hide .tk-rail { flex: 1 1 auto; min-height: 0; justify-content: flex-start; }
+.tk-rail .tk-ricon { flex: 0 1 30px; min-height: 18px; max-height: 30px; height: auto; }
+.tk-rail .tk-ricon svg { width: auto; height: min(18px, 70%); max-width: 18px; }
+.tk-rail .tk-ricon.tk-rmap { flex-shrink: 0; height: 30px; }
+.tk-rail .tk-railavg { flex: none; }
+.tk-ricon i { display: none; }   /* no zone dot on the rail icons */
+
+/* Scope table: slightly larger text */
+.sd-table th { font-size: 11.5px; }
+.sd-table td { font-size: 13.5px; }
+.sd-table .sd-tick { font-size: 12.5px; }
+.sd-table .sd-go { font-size: 13px; }
+
+/* ===== All departments: Map / Table switch + table view ===== */
+.tm-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tm-show { flex: none; }
+.tm-show button { padding: 5px 11px; font-size: 12px; }
+.tt .tt-wrap { flex: 1; min-height: 0; max-height: calc(100vh - 230px); overflow: auto; padding: 0 12px; margin-bottom: 12px; }
+.wrap:has(.tk) .tk-mapbody .tt .tt-wrap { max-height: none; }
+.tt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.tt-table th { position: sticky; top: 0; z-index: 2; background: var(--brand); color: #fff; font-weight: 600; font-size: 12px; padding: 10px 12px; text-align: center; white-space: nowrap; }
+.tt-table th:first-child { border-radius: 10px 0 0 10px; }
+.tt-table th:last-child { border-radius: 0 10px 10px 0; }
+.tt-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; }
+.tt-table .tt-no { width: 1%; color: var(--muted); text-align: center; }
+.tt-table th.tt-name, .tt-table td.tt-name { text-align: left; font-weight: 600; white-space: nowrap; }
+.tt-table td.tt-c { width: 21%; border-left: 1px solid var(--border); }
+.tt-table tbody tr { cursor: pointer; transition: background-color .15s; }
+.tt-table tbody tr:hover td, .tt-table tbody tr:focus-visible td { background: var(--accent-wash); }
+.tt-table tbody tr:focus-visible { outline: none; }
+.tt-cell { display: grid; grid-template-columns: auto minmax(40px, 1fr) 38px; align-items: center; gap: 10px; }
+.tt-n { color: var(--ink-2); font-size: 12px; white-space: nowrap; text-align: left; min-width: 62px; }
+.tt-n b { color: var(--ink); font-size: 14px; }
+.tt-bar { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.tt-bar s { display: block; height: 100%; border-radius: inherit; background: var(--z, var(--s1)); }
+.tt-cell em { font-style: normal; font-weight: 700; text-align: right; color: var(--z, var(--ink)); }
+.tt-none { color: var(--muted); border-left: 1px solid var(--border); }
+.tt-all { width: 1%; white-space: nowrap; border-left: 1px solid var(--border); }
+.tt-allp { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--z, var(--ink)); }
+.tt-table tfoot td { position: sticky; bottom: 0; background: var(--surface-2); font-weight: 700; border-top: 2px solid var(--border); border-bottom: 0; }
+:root[data-theme="dark"] .tt-table th { background: #1c2440; }
+:root[data-theme="dark"] .tt-table tfoot td { background: #1c2440; }
+/* Side panel head: Table View + Map View buttons (no "Departments" label) */
+.tk-sidehead .tk-tblic { margin-right: 0; }
+.tk-sidehead .tk-mapic2 + .tk-mapic2 { margin-right: auto; }
+.tk-ricon.tk-rmap:has(+ .tk-rtbl) { margin-bottom: 4px; }
+.tk-ricon.tk-rmap:has(+ .tk-rtbl)::before { display: none; }
+
+/* ===== Task table v3: one colour per level (Main / Sub / Final), zone colour only on Overall ===== */
+.tt-table { --c-main: #8b7cf6; --c-sub: #38bdf8; --c-fin: #2dd4bf; font-size: 13px; }
+:root:not([data-theme="dark"]) .tt-table { --c-main: #6d5bd0; --c-sub: #0284c7; --c-fin: #0f9488; }
+.tt-k-main { --c: var(--c-main); } .tt-k-sub { --c: var(--c-sub); } .tt-k-fin { --c: var(--c-fin); }
+.tt-table th.tt-h { text-align: left; padding-left: 16px; }
+.tt-table th.tt-h i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 7px; vertical-align: 1px; }
+.tt-table td { padding: 6px 12px; }
+.tt-table td.tt-name { font-weight: 600; }
+.tt-table td.tt-c { border-left: 1px solid var(--border); padding-left: 16px; }
+.tt-cell { display: grid; grid-template-columns: 34px minmax(50px, 1fr) 42px; align-items: center; gap: 10px; }
+.tt-n { min-width: 0; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: var(--seg); border-radius: 6px; padding: 2px 0; }
+.tt-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--c) 16%, transparent); overflow: hidden; }
+.tt-bar s { display: block; height: 100%; border-radius: inherit; background: var(--c) !important; }
+.tt-cell em { font-style: normal; font-weight: 700; text-align: right; color: var(--ink) !important; }
+.tt-pill { display: inline-block; min-width: 50px; padding: 3px 10px; border-radius: 99px; font-weight: 800; font-size: 12.5px; text-align: center;
+  color: var(--z, var(--ink)); background: color-mix(in srgb, var(--z, var(--s1)) 15%, transparent); }
+.tt-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ink) 2.5%, transparent); }
+.tt-table tbody tr:hover td { background: var(--accent-wash); }
+.tt-table tfoot td { padding-top: 9px; padding-bottom: 9px; }
+.tt-table tfoot .tt-bar s { filter: saturate(1.2); }
+
+/* Task table: highlight the "All departments" total row */
+.tt-table tfoot td { background: var(--brand) !important; color: #fff; border-top: 0; font-size: 13.5px; padding-top: 11px; padding-bottom: 11px; }
+.tt-table tfoot td:first-child { border-radius: 10px 0 0 10px; }
+.tt-table tfoot td:last-child { border-radius: 0 10px 10px 0; }
+.tt-table tfoot td.tt-name { font-weight: 800; letter-spacing: .2px; }
+.tt-table tfoot td.tt-c, .tt-table tfoot td.tt-all { border-left-color: rgba(255,255,255,.14); }
+.tt-table tfoot .tt-n { background: rgba(255,255,255,.16); color: #fff; }
+.tt-table tfoot .tt-bar { background: rgba(255,255,255,.16); }
+.tt-table tfoot .tt-cell em { color: #fff !important; font-size: 14px; }
+.tt-table tfoot .tt-pill { background: #fff; font-size: 13.5px; }
+:root[data-theme="dark"] .tt-table tfoot td { background: linear-gradient(90deg, #2b3a7a, #233066) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+
+/* ===== Map view: glide to the opened branch ===== */
+.dm-canvas.tm-glide { transition: transform .6s cubic-bezier(.22,.8,.24,1); }
+@media (prefers-reduced-motion: reduce) { .dm-canvas.tm-glide { transition: none; } }
+
+/* ===== Task table: fit every department on screen; stretch rows when there is room ===== */
+.tt-table { height: 100%; }
+.tt-table tbody td { padding-top: 2px; padding-bottom: 2px; }
+.tt-table th { padding-top: 9px; padding-bottom: 9px; }
+
+/* ===== Task table: tinted cells instead of bars ===== */
+.tt-table .tt-cell { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 170px; margin: 0 auto; }
+.tt-table .tt-n { min-width: 34px; }
+.tt-table .tt-cell em { font-size: 14px; }
+.tt-table tbody td.tt-tint.z-live  { background: #ecfdf3; }
+.tt-table tbody td.tt-tint.z-adopt { background: #fffaeb; }
+.tt-table tbody td.tt-tint.z-risk  { background: #fef3f2; }
+.tt-table tbody td.tt-tint.z-live  em { color: #15803d !important; }
+.tt-table tbody td.tt-tint.z-adopt em { color: #b45309 !important; }
+.tt-table tbody td.tt-tint.z-risk  em { color: #b91c1c !important; }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-live  { background: rgba(34,197,94,.10); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-adopt { background: rgba(245,158,11,.10); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-risk  { background: rgba(239,68,68,.10); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-live  em { color: #4ade80 !important; }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-adopt em { color: #fbbf24 !important; }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-risk  em { color: #f87171 !important; }
+/* Overall stays different: a solid, bold pill */
+.tt-table tbody td.tt-all { border-left: 2px solid var(--border); }
+.tt-table tbody .tt-pill { color: #fff; font-weight: 800; min-width: 54px; display: inline-block; }
+.tt-table tbody .tt-pill.z-live  { background: #16a34a; }
+.tt-table tbody .tt-pill.z-adopt { background: #d97706; }
+.tt-table tbody .tt-pill.z-risk  { background: #dc2626; }
+
+/* ===== Task table: thin grey progress line under each cell ===== */
+.tt-table .tt-cell { flex-wrap: wrap; row-gap: 4px; }
+.tt-line { flex-basis: 100%; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
+.tt-line s { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 38%, transparent); }
+.tt-table tfoot .tt-line { background: rgba(255,255,255,.18); }
+.tt-table tfoot .tt-line s { background: rgba(255,255,255,.75); }
+
+/* ===== Task table: progress as a darker fill inside the tinted cell (replaces the line) ===== */
+.tt-line { display: none; }
+.tt-table tbody td.tt-tint.z-live  { background: linear-gradient(90deg, #d1fadf var(--p), #f3fdf7 var(--p)); }
+.tt-table tbody td.tt-tint.z-adopt { background: linear-gradient(90deg, #fdecc8 var(--p), #fffcf2 var(--p)); }
+.tt-table tbody td.tt-tint.z-risk  { background: linear-gradient(90deg, #fde0de var(--p), #fff7f6 var(--p)); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-live  { background: linear-gradient(90deg, rgba(34,197,94,.20) var(--p), rgba(34,197,94,.05) var(--p)); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-adopt { background: linear-gradient(90deg, rgba(245,158,11,.20) var(--p), rgba(245,158,11,.05) var(--p)); }
+:root[data-theme="dark"] .tt-table tbody td.tt-tint.z-risk  { background: linear-gradient(90deg, rgba(239,68,68,.20) var(--p), rgba(239,68,68,.05) var(--p)); }
+.tt-table tfoot td.tt-tint { background: linear-gradient(90deg, rgba(255,255,255,.13) var(--p), transparent var(--p)), var(--brand) !important; }
+:root[data-theme="dark"] .tt-table tfoot td.tt-tint { background: linear-gradient(90deg, rgba(255,255,255,.10) var(--p), transparent var(--p)), #263572 !important; }
+
+/* ===== Overall: tooltip explaining the figure ===== */
+.tt-table td.tt-all { position: relative; }
+.tt-table td.tt-all:hover, .tt-table td.tt-all:focus-within { z-index: 6; }
+.tt-pill[data-tt] { position: relative; cursor: help; }
+.tt-pill[data-tt]:hover::after, .tt-pill[data-tt]:focus-visible::after {
+  content: attr(data-tt); position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+  width: 330px; white-space: pre-line; text-align: left; z-index: 20;
+  background: #0f172a; color: #e2e8f0; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+  padding: 9px 12px; border-radius: 8px; box-shadow: 0 8px 24px rgba(15,23,42,.25); pointer-events: none; }
+.tt-pill[data-tt]:hover::first-line { font-weight: 800; }
+:root[data-theme="dark"] .tt-pill[data-tt]:hover::after, :root[data-theme="dark"] .tt-pill[data-tt]:focus-visible::after { background: #e2e8f0; color: #0f172a; }
+.tt-table tfoot .tt-pill[data-tt]:hover::after, .tt-table tfoot .tt-pill[data-tt]:focus-visible::after { top: auto; bottom: 0; transform: none; }
+
+/* ===== Task table: task count in black ===== */
+.tt-table tbody .tt-n { color: #0f172a; font-weight: 800; }
+:root[data-theme="dark"] .tt-table tbody .tt-n { color: #fff; }
